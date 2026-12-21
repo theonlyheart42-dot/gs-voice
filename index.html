@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>🎤</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#F8FAFC;color:#0F172A;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px 20px;text-align:center}
+h1{margin:0;font-size:18px;font-weight:700;color:#334155}
+#b{width:112px;height:112px;border-radius:50%;border:0;background:#1D4ED8;color:#fff;font-size:50px;line-height:1;cursor:pointer;box-shadow:0 8px 24px rgba(29,78,216,.35);-webkit-tap-highlight-color:transparent}
+#b:focus-visible{outline:3px solid #93C5FD;outline-offset:4px}
+#b.on{background:#DC2626;box-shadow:0 0 0 0 rgba(220,38,38,.5);animation:pu 1.2s ease-out infinite}
+@keyframes pu{0%{box-shadow:0 0 0 0 rgba(220,38,38,.5)}100%{box-shadow:0 0 0 22px rgba(220,38,38,0)}}
+@media (prefers-reduced-motion:reduce){#b.on{animation:none}}
+#s{margin:0;font-size:17px;font-weight:600;min-height:1.5em;max-width:420px}
+#s.bad{color:#B91C1C}
+#s.ok{color:#15803D}
+#t{margin:0;font-size:18px;min-height:1.5em;max-width:420px;word-break:keep-all;overflow-wrap:anywhere;color:#1E293B}
+#a{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#a button{min-width:120px;min-height:44px;padding:8px 18px;border-radius:10px;border:1px solid #CBD5E1;background:#fff;color:#1E293B;font:600 16px/1.3 inherit;cursor:pointer}
+#a button.p{background:#1D4ED8;border-color:#1D4ED8;color:#fff}
+</style>
+</head>
+<body>
+<main>
+<h1 id="h"></h1>
+<button id="b" type="button">🎤</button>
+<p id="s" role="status" aria-live="polite"></p>
+<p id="t"></p>
+<div id="a"></div>
+</main>
+<script>
+/* Voice input page for a chat box (opened as a small window)
+   - No tracking, no external requests (CSP default-src none)
+   - Starts speech recognition, posts the text to window.opener, then closes
+   - Without an opener: shows the text with a Copy button */
+(function () {
+  'use strict';
+  var M = { ko: ['말로 묻기', '듣는 중… 말씀하세요', '마이크가 막혀 있어요. 브라우저 설정에서 마이크를 허용하거나 글로 입력해 주세요', '말소리를 못 들었어요. 다시 눌러 주세요', '이 브라우저는 이 언어 음성 입력을 지원하지 않아요. PC나 안드로이드의 Chrome에서는 돼요'],
+  en: ['Ask by voice', 'Listening… please speak', 'The microphone is blocked. Allow it in your browser settings, or type your question', 'I did not hear anything. Please tap again', 'This browser can’t do voice input in this language. It works in Chrome on a computer or Android phone'],
+  zh: ['用語音提問', '正在聆聽…請說話', '麥克風被封鎖。請在瀏覽器設定中允許麥克風，或改用文字輸入', '沒有聽到聲音，請再按一次', '這個瀏覽器不支援此語言的語音輸入。請改用電腦或 Android 手機上的 Chrome'], 'zh-cn': ['用语音提问', '正在聆听…请说话', '麦克风被阻止。请在浏览器设置中允许麦克风，或改用文字输入', '没有听到声音，请再点一次', '这个浏览器不支持此语言的语音输入。请改用电脑或安卓手机上的 Chrome'],
+  ja: ['音声で質問', '聞いています…お話しください', 'マイクがブロックされています。ブラウザの設定で許可するか、文字で入力してください', '声が聞き取れませんでした。もう一度押してください', 'このブラウザーはこの言語の音声入力に対応していません。パソコンや Android の Chrome なら使えます'],
+  es: ['Preguntar por voz', 'Escuchando… hable ahora', 'El micrófono está bloqueado. Permítalo en la configuración del navegador o escriba su pregunta', 'No se oyó nada. Toque otra vez', 'Este navegador no admite dictado por voz en este idioma. Funciona en Chrome en la computadora o en Android'],
+  pt: ['Perguntar por voz', 'Ouvindo… fale agora', 'O microfone está bloqueado. Permita-o nas configurações do navegador ou digite a pergunta', 'Não ouvi nada. Toque de novo', 'Este navegador não aceita entrada por voz neste idioma. Funciona no Chrome no computador ou no Android'],
+  fr: ['Poser par la voix', 'J’écoute… parlez', 'Le micro est bloqué. Autorisez-le dans les réglages du navigateur ou tapez votre question', 'Je n’ai rien entendu. Appuyez de nouveau', 'Ce navigateur ne prend pas en charge la saisie vocale dans cette langue. Utilisez Chrome sur ordinateur ou sur Android'],
+  de: ['Per Sprache fragen', 'Ich höre zu… bitte sprechen', 'Das Mikrofon ist blockiert. Erlauben Sie es in den Browser-Einstellungen oder tippen Sie Ihre Frage', 'Nichts gehört. Bitte noch einmal tippen', 'Dieser Browser unterstützt die Spracheingabe in dieser Sprache nicht. In Chrome am Computer oder auf Android klappt es'],
+  it: ['Chiedi a voce', 'In ascolto… parla ora', 'Il microfono è bloccato. Consentilo nelle impostazioni del browser o scrivi la domanda', 'Non ho sentito nulla. Tocca di nuovo', 'Questo browser non supporta l’input vocale in questa lingua. Funziona con Chrome su computer o Android'],
+  ru: ['Спросить голосом', 'Слушаю… говорите', 'Микрофон заблокирован. Разрешите его в настройках браузера или введите вопрос', 'Ничего не слышно. Нажмите ещё раз', 'Этот браузер не поддерживает голосовой ввод на этом языке. Он работает в Chrome на компьютере или Android'],
+  uk: ['Запитати голосом', 'Слухаю… говоріть', 'Мікрофон заблоковано. Дозвольте його в налаштуваннях браузера або введіть запитання', 'Нічого не чути. Натисніть ще раз', 'Цей браузер не підтримує голосове введення цією мовою. Воно працює в Chrome на комп’ютері або Android'],
+  cs: ['Zeptat se hlasem', 'Poslouchám… mluvte', 'Mikrofon je blokován. Povolte ho v nastavení prohlížeče nebo otázku napište', 'Nic jsem neslyšel. Klepněte znovu', 'Tento prohlížeč nepodporuje hlasové zadávání v tomto jazyce. Funguje v Chromu na počítači nebo na Androidu'],
+  tr: ['Sesle sor', 'Dinliyorum… konuşun', 'Mikrofon engelli. Tarayıcı ayarlarından izin verin veya sorunuzu yazın', 'Ses duyulmadı. Tekrar dokunun', 'Bu tarayıcı bu dilde sesle yazmayı desteklemiyor. Bilgisayarda veya Android’de Chrome ile çalışır'],
+  ar: ['اسأل بالصوت', 'أستمع… تحدّث الآن', 'الميكروفون محظور. اسمح به من إعدادات المتصفح أو اكتب سؤالك', 'لم أسمع شيئًا. اضغط مرة أخرى', 'هذا المتصفح لا يدعم الإدخال الصوتي بهذه اللغة. يعمل في Chrome على الكمبيوتر أو أندرويد'],
+  hi: ['आवाज़ से पूछें', 'सुन रहा हूँ… बोलिए', 'माइक्रोफ़ोन बंद है। ब्राउज़र सेटिंग में अनुमति दें या सवाल लिखें', 'कुछ सुनाई नहीं दिया। फिर से दबाएँ', 'यह ब्राउज़र इस भाषा में बोलकर लिखना सपोर्ट नहीं करता। कंप्यूटर या Android के Chrome में यह चलता है'],
+  bn: ['কণ্ঠে জিজ্ঞাসা', 'শুনছি… বলুন', 'মাইক্রোফোন বন্ধ। ব্রাউজার সেটিংসে অনুমতি দিন বা প্রশ্ন লিখুন', 'কিছু শোনা যায়নি। আবার চাপুন', 'এই ব্রাউজারে এই ভাষায় ভয়েস ইনপুট হয় না। কম্পিউটার বা অ্যান্ড্রয়েডের Chrome-এ হয়'],
+  th: ['ถามด้วยเสียง', 'กำลังฟัง… พูดได้เลย', 'ไมโครโฟนถูกบล็อก โปรดอนุญาตในการตั้งค่าเบราว์เซอร์ หรือพิมพ์คำถาม', 'ไม่ได้ยินเสียง โปรดกดอีกครั้ง', 'เบราว์เซอร์นี้ยังพิมพ์ด้วยเสียงภาษานี้ไม่ได้ ใช้ Chrome บนคอมพิวเตอร์หรือ Android ได้'],
+  vi: ['Hỏi bằng giọng nói', 'Đang nghe… hãy nói', 'Micrô bị chặn. Hãy cho phép trong cài đặt trình duyệt hoặc gõ câu hỏi', 'Không nghe thấy gì. Hãy bấm lại', 'Trình duyệt này chưa hỗ trợ nhập bằng giọng nói cho ngôn ngữ này. Hãy dùng Chrome trên máy tính hoặc Android'],
+  id: ['Tanya dengan suara', 'Mendengarkan… silakan bicara', 'Mikrofon diblokir. Izinkan di pengaturan browser atau ketik pertanyaan', 'Tidak terdengar apa-apa. Ketuk lagi', 'Browser ini belum mendukung input suara dalam bahasa ini. Bisa dipakai di Chrome pada komputer atau Android'],
+  ms: ['Tanya dengan suara', 'Sedang mendengar… sila bercakap', 'Mikrofon disekat. Benarkan dalam tetapan pelayar atau taip soalan', 'Tiada suara didengar. Ketik sekali lagi', 'Pelayar ini tidak menyokong input suara dalam bahasa ini. Ia berfungsi dalam Chrome pada komputer atau Android'],
+  fil: ['Magtanong gamit ang boses', 'Nakikinig… magsalita na', 'Naka-block ang mikropono. Payagan ito sa settings ng browser o i-type ang tanong', 'Walang narinig. Pindutin ulit', 'Hindi kaya ng browser na ito ang voice input sa wikang ito. Gumagana ito sa Chrome sa computer o Android'],
+  kk: ['Дауыспен сұрау', 'Тыңдап тұрмын… сөйлеңіз', 'Микрофон бұғатталған. Браузер баптауларында рұқсат беріңіз немесе сұрақты жазыңыз', 'Ештеңе естілмеді. Қайта басыңыз', 'Бұл браузер осы тілде дауыспен енгізуді қолдамайды. Компьютердегі не Android-тағы Chrome-да жұмыс істейді'],
+  mn: ['Дуугаар асуух', 'Сонсож байна… ярина уу', 'Микрофон хаагдсан байна. Хөтчийн тохиргоонд зөвшөөрөх эсвэл асуултаа бичнэ үү', 'Юу ч сонсогдсонгүй. Дахин дарна уу', 'Энэ хөтөч энэ хэлээр дуугаар бичихийг дэмжихгүй. Компьютер эсвэл Android дээрх Chrome-д ажиллана'],
+  uz: ['Ovoz bilan soʻrash', 'Tinglayapman… gapiring', 'Mikrofon bloklangan. Brauzer sozlamalarida ruxsat bering yoki savolni yozing', 'Hech narsa eshitilmadi. Yana bosing', 'Bu brauzer bu tilda ovozli kiritishni qoʻllamaydi. Kompyuter yoki Android’dagi Chrome’da ishlaydi'] };
+  var L = { ko: 'ko-KR', en: 'en-US', zh: 'zh-TW', 'zh-cn': 'zh-CN', ja: 'ja-JP', es: 'es-MX', pt: 'pt-BR', fr: 'fr-FR', de: 'de-DE', it: 'it-IT', ru: 'ru-RU', uk: 'uk-UA', cs: 'cs-CZ', tr: 'tr-TR', ar: 'ar-AE', hi: 'hi-IN', bn: 'bn-BD', th: 'th-TH', vi: 'vi-VN', id: 'id-ID', ms: 'ms-MY', fil: 'fil-PH', kk: 'kk-KZ', mn: 'mn-MN', uz: 'uz-UZ' };
+  var X = {"ko": ["주소창 왼쪽 🔒 → 마이크 허용", "다시", "보냈어요. 창이 닫혀요", "복사", "복사했어요. Chatbot 입력칸에 붙여 넣어 주세요", "🎤 를 누르고 말해 주세요"], "en": ["Tap 🔒 at the left of the address bar → allow Microphone", "Try again", "Sent. Closing…", "Copy", "Copied. Paste it into the Chatbot box", "Tap 🎤 and speak"], "ja": ["アドレスバー左の 🔒 → マイクを許可", "もう一度", "送りました。閉じます…", "コピー", "コピーしました。Chatbot の入力欄に貼り付けてください", "🎤 を押して話してください"], "zh": ["點網址列左邊的 🔒 → 允許麥克風", "再試一次", "已送出，視窗即將關閉…", "複製", "已複製，請貼到 Chatbot 輸入框", "請按 🎤 說話"], "zh-cn": ["点地址栏左边的 🔒 → 允许麦克风", "再试一次", "已发送，窗口即将关闭…", "复制", "已复制，请粘贴到 Chatbot 输入框", "请按 🎤 说话"], "es": ["Toque 🔒 a la izquierda de la barra de direcciones → permita el micrófono", "Intentar de nuevo", "Enviado. Cerrando…", "Copiar", "Copiado. Péguelo en el cuadro del Chatbot", "Toque 🎤 y hable"], "pt": ["Toque em 🔒 à esquerda da barra de endereço → permita o microfone", "Tentar de novo", "Enviado. Fechando…", "Copiar", "Copiado. Cole na caixa do Chatbot", "Toque em 🎤 e fale"], "fr": ["Touchez 🔒 à gauche de la barre d’adresse → autorisez le micro", "Réessayer", "Envoyé. Fermeture…", "Copier", "Copié. Collez-le dans la zone du Chatbot", "Touchez 🎤 et parlez"], "de": ["Links in der Adressleiste auf 🔒 tippen → Mikrofon erlauben", "Noch einmal", "Gesendet. Wird geschlossen…", "Kopieren", "Kopiert. Bitte in das Chatbot-Feld einfügen", "Auf 🎤 tippen und sprechen"], "it": ["Tocca 🔒 a sinistra della barra degli indirizzi → consenti il microfono", "Riprova", "Inviato. Chiusura…", "Copia", "Copiato. Incollalo nella casella del Chatbot", "Tocca 🎤 e parla"], "ru": ["Нажмите 🔒 слева от адресной строки → разрешите микрофон", "Ещё раз", "Отправлено. Окно закрывается…", "Копировать", "Скопировано. Вставьте в поле Chatbot", "Нажмите 🎤 и говорите"], "uk": ["Натисніть 🔒 ліворуч від адресного рядка → дозвольте мікрофон", "Ще раз", "Надіслано. Вікно закривається…", "Копіювати", "Скопійовано. Вставте в поле Chatbot", "Натисніть 🎤 і говоріть"], "cs": ["Klepněte na 🔒 vlevo od adresního řádku → povolte mikrofon", "Znovu", "Odesláno. Zavírám…", "Kopírovat", "Zkopírováno. Vložte to do pole Chatbotu", "Klepněte na 🎤 a mluvte"], "tr": ["Adres çubuğunun solundaki 🔒 → Mikrofona izin ver", "Tekrar dene", "Gönderildi. Kapanıyor…", "Kopyala", "Kopyalandı. Chatbot kutusuna yapıştırın", "🎤 simgesine dokunun ve konuşun"], "ar": ["اضغط 🔒 بجانب شريط العنوان ← اسمح بالميكروفون", "حاول مرة أخرى", "تم الإرسال. جارٍ الإغلاق…", "نسخ", "تم النسخ. الصقه في خانة Chatbot", "اضغط 🎤 وتحدّث"], "hi": ["पता बार के बाईं ओर 🔒 दबाएँ → माइक्रोफ़ोन की अनुमति दें", "फिर से", "भेज दिया। बंद हो रहा है…", "कॉपी करें", "कॉपी हो गया। Chatbot बॉक्स में पेस्ट करें", "🎤 दबाएँ और बोलें"], "bn": ["ঠিকানা বারের বাঁ দিকে 🔒 চাপুন → মাইক্রোফোনের অনুমতি দিন", "আবার চেষ্টা করুন", "পাঠানো হয়েছে। বন্ধ হচ্ছে…", "কপি", "কপি হয়েছে। Chatbot বাক্সে পেস্ট করুন", "🎤 চাপুন এবং বলুন"], "th": ["แตะ 🔒 ทางซ้ายของแถบที่อยู่ → อนุญาตไมโครโฟน", "ลองอีกครั้ง", "ส่งแล้ว กำลังปิด…", "คัดลอก", "คัดลอกแล้ว วางในช่อง Chatbot", "แตะ 🎤 แล้วพูด"], "vi": ["Chạm 🔒 bên trái thanh địa chỉ → cho phép micrô", "Thử lại", "Đã gửi. Đang đóng…", "Sao chép", "Đã sao chép. Dán vào ô Chatbot", "Chạm 🎤 rồi nói"], "id": ["Ketuk 🔒 di kiri bilah alamat → izinkan mikrofon", "Coba lagi", "Terkirim. Menutup…", "Salin", "Tersalin. Tempel di kotak Chatbot", "Ketuk 🎤 lalu bicara"], "ms": ["Ketik 🔒 di kiri bar alamat → benarkan mikrofon", "Cuba lagi", "Dihantar. Menutup…", "Salin", "Disalin. Tampal dalam kotak Chatbot", "Ketik 🎤 dan bercakap"], "fil": ["Pindutin ang 🔒 sa kaliwa ng address bar → payagan ang mikropono", "Subukan ulit", "Naipadala. Isinasara…", "Kopyahin", "Nakopya na. I-paste sa kahon ng Chatbot", "Pindutin ang 🎤 at magsalita"], "kk": ["Мекенжай жолының сол жағындағы 🔒 → микрофонға рұқсат беріңіз", "Қайталау", "Жіберілді. Жабылуда…", "Көшіру", "Көшірілді. Chatbot жолына қойыңыз", "🎤 басып, сөйлеңіз"], "mn": ["Хаягийн мөрийн зүүн талын 🔒 → микрофоныг зөвшөөрөх", "Дахин", "Илгээлээ. Хаагдаж байна…", "Хуулах", "Хууллаа. Chatbot хэсэгт буулгана уу", "🎤 дараад ярина уу"], "uz": ["Manzil satri chapidagi 🔒 → mikrofonga ruxsat bering", "Qayta urinish", "Yuborildi. Yopilmoqda…", "Nusxa olish", "Nusxa olindi. Chatbot maydoniga qo‘ying", "🎤 ni bosing va gapiring"]};
+  var W = window, D = document, nz = function (s) { return s == null ? '' : String(s); };
+  var q = {}; nz(location.search).replace(/^\?/, '').split('&').forEach(function (p) { if (!p) return; var i = p.indexOf('='); try { q[decodeURIComponent(i < 0 ? p : p.slice(0, i))] = decodeURIComponent(i < 0 ? '' : p.slice(i + 1).replace(/\+/g, ' ')); } catch (e) {} });
+  var lg = nz(q.lang || (navigator.language || 'en')).toLowerCase();
+  lg = /^zh[-_](cn|hans|sg)/.test(lg) ? 'zh-cn' : (lg === 'zh-tw' || lg === 'zh-hk' || lg === 'zh-hant') ? 'zh' : lg;
+  if (!M[lg] || !X[lg]) lg = (M[lg.slice(0, 2)] && X[lg.slice(0, 2)]) ? lg.slice(0, 2) : (lg.slice(0, 2) === 'zh' ? 'zh' : 'en');
+  var m = M[lg], x = X[lg];
+  var n = nz(q.n).replace(/[^\w-]/g, '').slice(0, 40);
+  D.documentElement.lang = lg; if (lg === 'ar') D.documentElement.dir = 'rtl';
+  D.title = '🎤 ' + m[0];
+  var $h = D.getElementById('h'), $b = D.getElementById('b'), $s = D.getElementById('s'), $t = D.getElementById('t'), $a = D.getElementById('a');
+  $h.textContent = m[0]; $b.setAttribute('aria-label', m[0]);
+  function say(s, c) { $s.textContent = s; $s.className = c || ''; }
+  function btns(list) { $a.textContent = ''; list.forEach(function (o) { var e = D.createElement('button'); e.type = 'button'; e.textContent = o[0]; if (o[2]) e.className = 'p'; e.addEventListener('click', o[1]); $a.appendChild(e); }); }
+  var op = null; try { op = W.opener && !W.opener.closed ? W.opener : null; } catch (e) { op = null; }
+  function post(o) { if (!op) return false; try { o.n = n; op.postMessage(o, '*'); return true; } catch (e) { return false; } }
+  function recLang() {   // askbot micLang4 와 같은 규칙: 기본 코드 + 같은 언어면 기기 지역 코드
+    var d = L[lg] || 'en-US', b = d.split('-')[0].toLowerCase();
+    try { var nl = (navigator.languages || [navigator.language]).filter(Boolean); for (var i = 0; i < nl.length; i++) { var s = String(nl[i]); if (s.toLowerCase().split('-')[0] === b && /-/.test(s)) { if (lg === 'zh' && !/TW|HK|Hant/i.test(s)) continue; if (lg === 'zh-cn' && !/CN|SG|Hans/i.test(s)) continue; return s; } } } catch (e) {}
+    return d;
+  }
+  var SR = W.SpeechRecognition || W.webkitSpeechRecognition;
+  if (!SR) {   // 음성 인식 없는 브라우저 → 연 창에 알려 키보드 받아쓰기 안내로
+    if (post({ gsMic: '', err: 'nosr' })) { say(m[4], 'bad'); setTimeout(function () { W.close(); }, 1200); }
+    else say(m[4], 'bad');
+    $b.disabled = true; return;
+  }
+  var rec = null, on = false, fin = '', err = '', byUser = false;
+  function done(s) {
+    $t.textContent = s;
+    if (post({ gsMic: s })) { say(x[2], 'ok'); btns([]); setTimeout(function () { W.close(); }, 600); return; }
+    say('', ''); btns([[x[3], function () { copy(s); }, 1], [x[1], function () { start(true); }]]);   // 연결 없음 = 복사 예비
+  }
+  function copy(s) {
+    var ok = function () { say(x[4], 'ok'); };
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(s).then(ok, function () { old(); }); return; } } catch (e) {}
+    old();
+    function old() { var ta = D.createElement('textarea'); ta.value = s; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; D.body.appendChild(ta); ta.select(); try { D.execCommand('copy'); ok(); } catch (e) {} ta.remove(); }
+  }
+  function start(user) {
+    if (on) return; byUser = !!user; fin = ''; err = ''; $t.textContent = ''; btns([]);
+    try { rec = new SR(); } catch (e) { say(m[4], 'bad'); return; }
+    rec.lang = recLang(); rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
+    rec.onstart = function () { on = true; $b.className = 'on'; say(m[1]); };
+    rec.onresult = function (ev) {
+      var f = '', it = '';
+      for (var i = 0; i < ev.results.length; i++) { var r = ev.results[i]; if (r.isFinal) f += r[0].transcript; else it += r[0].transcript; }
+      fin = f.trim(); $t.textContent = (f + it).trim();
+    };
+    rec.onerror = function (ev) { err = nz(ev && ev.error); };
+    rec.onend = function () {
+      on = false; $b.className = '';
+      var s = fin || nz($t.textContent).trim();
+      if (s && err !== 'not-allowed' && err !== 'service-not-allowed') { done(s); return; }
+      if (err === 'not-allowed' || err === 'service-not-allowed') {
+        if (!byUser) { say(x[5]); return; }   // 처음 자동 시작이 막힘(사파리 등 누름 필요) → '🎤 누르고 말하기'
+        say(x[0], 'bad'); btns([[x[1], function () { start(true); }, 1]]); return;
+      }
+      if (err === 'language-not-supported') { say(m[4], 'bad'); return; }
+      say(m[3], 'bad'); btns([[x[1], function () { start(true); }, 1]]);
+    };
+    try { rec.start(); } catch (e) { on = false; say(x[5]); }
+  }
+  $b.addEventListener('click', function () { if (on) { try { rec.stop(); } catch (e) {} return; } start(true); });
+  W.GSVoicePage = { lang: lg, n: n, start: start, done: done, hasOpener: function () { return !!op; } };
+  start(false);
+})();
+</script>
+</body>
+</html>
