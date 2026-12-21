@@ -2,34 +2,43 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
-<title>🎤</title>
+<meta name="color-scheme" content="light dark">
+<title>Voice</title>
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#F8FAFC;color:#0F172A;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
-main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px 20px;text-align:center}
-h1{margin:0;font-size:18px;font-weight:700;color:#334155}
-#b{width:112px;height:112px;border-radius:50%;border:0;background:#1D4ED8;color:#fff;font-size:50px;line-height:1;cursor:pointer;box-shadow:0 8px 24px rgba(29,78,216,.35);-webkit-tap-highlight-color:transparent}
-#b:focus-visible{outline:3px solid #93C5FD;outline-offset:4px}
-#b.on{background:#DC2626;box-shadow:0 0 0 0 rgba(220,38,38,.5);animation:pu 1.2s ease-out infinite}
-@keyframes pu{0%{box-shadow:0 0 0 0 rgba(220,38,38,.5)}100%{box-shadow:0 0 0 22px rgba(220,38,38,0)}}
-@media (prefers-reduced-motion:reduce){#b.on{animation:none}}
-#s{margin:0;font-size:17px;font-weight:600;min-height:1.5em;max-width:420px}
-#s.bad{color:#B91C1C}
-#s.ok{color:#15803D}
-#t{margin:0;font-size:18px;min-height:1.5em;max-width:420px;word-break:keep-all;overflow-wrap:anywhere;color:#1E293B}
-#a{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-#a button{min-width:120px;min-height:44px;padding:8px 18px;border-radius:10px;border:1px solid #CBD5E1;background:#fff;color:#1E293B;font:600 16px/1.3 inherit;cursor:pointer}
-#a button.p{background:#1D4ED8;border-color:#1D4ED8;color:#fff}
+:root{--bg:#FFFFFF;--fg:#111827;--mute:#9CA3AF;--sub:#6B7280;--navy:#1E2A4A;--line:#E5E7EB;--bad:#B42318;--ok:#1E2A4A;--ring:rgba(30,42,74,.16)}
+@media (prefers-color-scheme:dark){:root{--bg:#0E1220;--fg:#F3F4F6;--mute:#6B7280;--sub:#9CA3AF;--navy:#3A4A78;--line:#2A3146;--bad:#F97066;--ok:#C7D2FE;--ring:rgba(165,180,252,.22)}}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;-webkit-text-size-adjust:100%}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px 20px calc(28px + env(safe-area-inset-bottom));text-align:center}
+#b{width:88px;height:88px;border-radius:50%;border:0;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 0 0 var(--ring),0 4px 14px rgba(17,24,39,.12);transition:transform .15s ease;-webkit-tap-highlight-color:transparent}
+#b svg{width:34px;height:34px}
+#b:active{transform:scale(.97)}
+#b:focus-visible{outline:2px solid var(--navy);outline-offset:4px}
+#b:disabled{opacity:.4;cursor:default}
+#b.on{animation:br 1.8s ease-in-out infinite}
+@keyframes br{0%,100%{box-shadow:0 0 0 2px var(--ring),0 4px 14px rgba(17,24,39,.12)}50%{box-shadow:0 0 0 9px var(--ring),0 4px 14px rgba(17,24,39,.12)}}
+@media (prefers-reduced-motion:reduce){#b.on{animation:none;box-shadow:0 0 0 6px var(--ring)}}
+#s{margin:0;font-size:14px;color:var(--sub);min-height:1.5em;max-width:440px;word-break:keep-all;overflow-wrap:anywhere}
+#s.bad{color:var(--bad)}
+#s.ok{color:var(--ok)}
+#s .i{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.15em;margin:0 .1em}
+#t{margin:0;font-size:22px;line-height:1.45;font-weight:500;min-height:1.45em;max-width:440px;width:100%;word-break:keep-all;overflow-wrap:anywhere;color:var(--fg)}
+#t .it{color:var(--mute)}
+#t:empty{display:none}
+#a{display:flex;gap:10px;justify-content:center;width:100%;max-width:340px}
+#a:empty{display:none}
+#a button{flex:1;min-height:46px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--fg);font-family:inherit;font-size:16px;font-weight:600;line-height:1.3;cursor:pointer}
+#a button.p{background:var(--navy);border-color:var(--navy);color:#fff}
+#a button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 </style>
 </head>
 <body>
 <main>
-<h1 id="h"></h1>
-<button id="b" type="button">🎤</button>
+<button id="b" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg></button>
 <p id="s" role="status" aria-live="polite"></p>
 <p id="t"></p>
 <div id="a"></div>
@@ -37,7 +46,8 @@ h1{margin:0;font-size:18px;font-weight:700;color:#334155}
 <script>
 /* Voice input page for a chat box (opened as a small window)
    - No tracking, no external requests (CSP default-src none)
-   - Starts speech recognition, posts the text to window.opener, then closes
+   - Listens until 1.2 s of silence, then puts the text into the chat box and closes
+   - Sends up to 5 candidate sentences; the chat app picks the best one
    - Without an opener: shows the text with a Copy button */
 (function () {
   'use strict';
@@ -66,38 +76,74 @@ h1{margin:0;font-size:18px;font-weight:700;color:#334155}
   mn: ['Дуугаар асуух', 'Сонсож байна… ярина уу', 'Микрофон хаагдсан байна. Хөтчийн тохиргоонд зөвшөөрөх эсвэл асуултаа бичнэ үү', 'Юу ч сонсогдсонгүй. Дахин дарна уу', 'Энэ хөтөч энэ хэлээр дуугаар бичихийг дэмжихгүй. Компьютер эсвэл Android дээрх Chrome-д ажиллана'],
   uz: ['Ovoz bilan soʻrash', 'Tinglayapman… gapiring', 'Mikrofon bloklangan. Brauzer sozlamalarida ruxsat bering yoki savolni yozing', 'Hech narsa eshitilmadi. Yana bosing', 'Bu brauzer bu tilda ovozli kiritishni qoʻllamaydi. Kompyuter yoki Android’dagi Chrome’da ishlaydi'] };
   var L = { ko: 'ko-KR', en: 'en-US', zh: 'zh-TW', 'zh-cn': 'zh-CN', ja: 'ja-JP', es: 'es-MX', pt: 'pt-BR', fr: 'fr-FR', de: 'de-DE', it: 'it-IT', ru: 'ru-RU', uk: 'uk-UA', cs: 'cs-CZ', tr: 'tr-TR', ar: 'ar-AE', hi: 'hi-IN', bn: 'bn-BD', th: 'th-TH', vi: 'vi-VN', id: 'id-ID', ms: 'ms-MY', fil: 'fil-PH', kk: 'kk-KZ', mn: 'mn-MN', uz: 'uz-UZ' };
-  var X = {"ko": ["주소창 왼쪽 🔒 → 마이크 허용", "다시", "보냈어요. 창이 닫혀요", "복사", "복사했어요. Chatbot 입력칸에 붙여 넣어 주세요", "🎤 를 누르고 말해 주세요"], "en": ["Tap 🔒 at the left of the address bar → allow Microphone", "Try again", "Sent. Closing…", "Copy", "Copied. Paste it into the Chatbot box", "Tap 🎤 and speak"], "ja": ["アドレスバー左の 🔒 → マイクを許可", "もう一度", "送りました。閉じます…", "コピー", "コピーしました。Chatbot の入力欄に貼り付けてください", "🎤 を押して話してください"], "zh": ["點網址列左邊的 🔒 → 允許麥克風", "再試一次", "已送出，視窗即將關閉…", "複製", "已複製，請貼到 Chatbot 輸入框", "請按 🎤 說話"], "zh-cn": ["点地址栏左边的 🔒 → 允许麦克风", "再试一次", "已发送，窗口即将关闭…", "复制", "已复制，请粘贴到 Chatbot 输入框", "请按 🎤 说话"], "es": ["Toque 🔒 a la izquierda de la barra de direcciones → permita el micrófono", "Intentar de nuevo", "Enviado. Cerrando…", "Copiar", "Copiado. Péguelo en el cuadro del Chatbot", "Toque 🎤 y hable"], "pt": ["Toque em 🔒 à esquerda da barra de endereço → permita o microfone", "Tentar de novo", "Enviado. Fechando…", "Copiar", "Copiado. Cole na caixa do Chatbot", "Toque em 🎤 e fale"], "fr": ["Touchez 🔒 à gauche de la barre d’adresse → autorisez le micro", "Réessayer", "Envoyé. Fermeture…", "Copier", "Copié. Collez-le dans la zone du Chatbot", "Touchez 🎤 et parlez"], "de": ["Links in der Adressleiste auf 🔒 tippen → Mikrofon erlauben", "Noch einmal", "Gesendet. Wird geschlossen…", "Kopieren", "Kopiert. Bitte in das Chatbot-Feld einfügen", "Auf 🎤 tippen und sprechen"], "it": ["Tocca 🔒 a sinistra della barra degli indirizzi → consenti il microfono", "Riprova", "Inviato. Chiusura…", "Copia", "Copiato. Incollalo nella casella del Chatbot", "Tocca 🎤 e parla"], "ru": ["Нажмите 🔒 слева от адресной строки → разрешите микрофон", "Ещё раз", "Отправлено. Окно закрывается…", "Копировать", "Скопировано. Вставьте в поле Chatbot", "Нажмите 🎤 и говорите"], "uk": ["Натисніть 🔒 ліворуч від адресного рядка → дозвольте мікрофон", "Ще раз", "Надіслано. Вікно закривається…", "Копіювати", "Скопійовано. Вставте в поле Chatbot", "Натисніть 🎤 і говоріть"], "cs": ["Klepněte na 🔒 vlevo od adresního řádku → povolte mikrofon", "Znovu", "Odesláno. Zavírám…", "Kopírovat", "Zkopírováno. Vložte to do pole Chatbotu", "Klepněte na 🎤 a mluvte"], "tr": ["Adres çubuğunun solundaki 🔒 → Mikrofona izin ver", "Tekrar dene", "Gönderildi. Kapanıyor…", "Kopyala", "Kopyalandı. Chatbot kutusuna yapıştırın", "🎤 simgesine dokunun ve konuşun"], "ar": ["اضغط 🔒 بجانب شريط العنوان ← اسمح بالميكروفون", "حاول مرة أخرى", "تم الإرسال. جارٍ الإغلاق…", "نسخ", "تم النسخ. الصقه في خانة Chatbot", "اضغط 🎤 وتحدّث"], "hi": ["पता बार के बाईं ओर 🔒 दबाएँ → माइक्रोफ़ोन की अनुमति दें", "फिर से", "भेज दिया। बंद हो रहा है…", "कॉपी करें", "कॉपी हो गया। Chatbot बॉक्स में पेस्ट करें", "🎤 दबाएँ और बोलें"], "bn": ["ঠিকানা বারের বাঁ দিকে 🔒 চাপুন → মাইক্রোফোনের অনুমতি দিন", "আবার চেষ্টা করুন", "পাঠানো হয়েছে। বন্ধ হচ্ছে…", "কপি", "কপি হয়েছে। Chatbot বাক্সে পেস্ট করুন", "🎤 চাপুন এবং বলুন"], "th": ["แตะ 🔒 ทางซ้ายของแถบที่อยู่ → อนุญาตไมโครโฟน", "ลองอีกครั้ง", "ส่งแล้ว กำลังปิด…", "คัดลอก", "คัดลอกแล้ว วางในช่อง Chatbot", "แตะ 🎤 แล้วพูด"], "vi": ["Chạm 🔒 bên trái thanh địa chỉ → cho phép micrô", "Thử lại", "Đã gửi. Đang đóng…", "Sao chép", "Đã sao chép. Dán vào ô Chatbot", "Chạm 🎤 rồi nói"], "id": ["Ketuk 🔒 di kiri bilah alamat → izinkan mikrofon", "Coba lagi", "Terkirim. Menutup…", "Salin", "Tersalin. Tempel di kotak Chatbot", "Ketuk 🎤 lalu bicara"], "ms": ["Ketik 🔒 di kiri bar alamat → benarkan mikrofon", "Cuba lagi", "Dihantar. Menutup…", "Salin", "Disalin. Tampal dalam kotak Chatbot", "Ketik 🎤 dan bercakap"], "fil": ["Pindutin ang 🔒 sa kaliwa ng address bar → payagan ang mikropono", "Subukan ulit", "Naipadala. Isinasara…", "Kopyahin", "Nakopya na. I-paste sa kahon ng Chatbot", "Pindutin ang 🎤 at magsalita"], "kk": ["Мекенжай жолының сол жағындағы 🔒 → микрофонға рұқсат беріңіз", "Қайталау", "Жіберілді. Жабылуда…", "Көшіру", "Көшірілді. Chatbot жолына қойыңыз", "🎤 басып, сөйлеңіз"], "mn": ["Хаягийн мөрийн зүүн талын 🔒 → микрофоныг зөвшөөрөх", "Дахин", "Илгээлээ. Хаагдаж байна…", "Хуулах", "Хууллаа. Chatbot хэсэгт буулгана уу", "🎤 дараад ярина уу"], "uz": ["Manzil satri chapidagi 🔒 → mikrofonga ruxsat bering", "Qayta urinish", "Yuborildi. Yopilmoqda…", "Nusxa olish", "Nusxa olindi. Chatbot maydoniga qo‘ying", "🎤 ni bosing va gapiring"]};
+  var X = {"ko": ["주소창 왼쪽 🔒 → 마이크 허용", "다시", "보냈어요. 창이 닫혀요", "복사", "복사했어요. Chatbot 입력칸에 붙여 넣어 주세요", "🎤 를 누르고 말해 주세요", "보내기"], "en": ["Tap 🔒 at the left of the address bar → allow Microphone", "Try again", "Sent. Closing…", "Copy", "Copied. Paste it into the Chatbot box", "Tap 🎤 and speak", "Send"], "ja": ["アドレスバー左の 🔒 → マイクを許可", "もう一度", "送りました。閉じます…", "コピー", "コピーしました。Chatbot の入力欄に貼り付けてください", "🎤 を押して話してください", "送信"], "zh": ["點網址列左邊的 🔒 → 允許麥克風", "再試一次", "已送出，視窗即將關閉…", "複製", "已複製，請貼到 Chatbot 輸入框", "請按 🎤 說話", "送出"], "zh-cn": ["点地址栏左边的 🔒 → 允许麦克风", "再试一次", "已发送，窗口即将关闭…", "复制", "已复制，请粘贴到 Chatbot 输入框", "请按 🎤 说话", "发送"], "es": ["Toque 🔒 a la izquierda de la barra de direcciones → permita el micrófono", "Intentar de nuevo", "Enviado. Cerrando…", "Copiar", "Copiado. Péguelo en el cuadro del Chatbot", "Toque 🎤 y hable", "Enviar"], "pt": ["Toque em 🔒 à esquerda da barra de endereço → permita o microfone", "Tentar de novo", "Enviado. Fechando…", "Copiar", "Copiado. Cole na caixa do Chatbot", "Toque em 🎤 e fale", "Enviar"], "fr": ["Touchez 🔒 à gauche de la barre d’adresse → autorisez le micro", "Réessayer", "Envoyé. Fermeture…", "Copier", "Copié. Collez-le dans la zone du Chatbot", "Touchez 🎤 et parlez", "Envoyer"], "de": ["Links in der Adressleiste auf 🔒 tippen → Mikrofon erlauben", "Noch einmal", "Gesendet. Wird geschlossen…", "Kopieren", "Kopiert. Bitte in das Chatbot-Feld einfügen", "Auf 🎤 tippen und sprechen", "Senden"], "it": ["Tocca 🔒 a sinistra della barra degli indirizzi → consenti il microfono", "Riprova", "Inviato. Chiusura…", "Copia", "Copiato. Incollalo nella casella del Chatbot", "Tocca 🎤 e parla", "Invia"], "ru": ["Нажмите 🔒 слева от адресной строки → разрешите микрофон", "Ещё раз", "Отправлено. Окно закрывается…", "Копировать", "Скопировано. Вставьте в поле Chatbot", "Нажмите 🎤 и говорите", "Отправить"], "uk": ["Натисніть 🔒 ліворуч від адресного рядка → дозвольте мікрофон", "Ще раз", "Надіслано. Вікно закривається…", "Копіювати", "Скопійовано. Вставте в поле Chatbot", "Натисніть 🎤 і говоріть", "Надіслати"], "cs": ["Klepněte na 🔒 vlevo od adresního řádku → povolte mikrofon", "Znovu", "Odesláno. Zavírám…", "Kopírovat", "Zkopírováno. Vložte to do pole Chatbotu", "Klepněte na 🎤 a mluvte", "Odeslat"], "tr": ["Adres çubuğunun solundaki 🔒 → Mikrofona izin ver", "Tekrar dene", "Gönderildi. Kapanıyor…", "Kopyala", "Kopyalandı. Chatbot kutusuna yapıştırın", "🎤 simgesine dokunun ve konuşun", "Gönder"], "ar": ["اضغط 🔒 بجانب شريط العنوان ← اسمح بالميكروفون", "حاول مرة أخرى", "تم الإرسال. جارٍ الإغلاق…", "نسخ", "تم النسخ. الصقه في خانة Chatbot", "اضغط 🎤 وتحدّث", "إرسال"], "hi": ["पता बार के बाईं ओर 🔒 दबाएँ → माइक्रोफ़ोन की अनुमति दें", "फिर से", "भेज दिया। बंद हो रहा है…", "कॉपी करें", "कॉपी हो गया। Chatbot बॉक्स में पेस्ट करें", "🎤 दबाएँ और बोलें", "भेजें"], "bn": ["ঠিকানা বারের বাঁ দিকে 🔒 চাপুন → মাইক্রোফোনের অনুমতি দিন", "আবার চেষ্টা করুন", "পাঠানো হয়েছে। বন্ধ হচ্ছে…", "কপি", "কপি হয়েছে। Chatbot বাক্সে পেস্ট করুন", "🎤 চাপুন এবং বলুন", "পাঠান"], "th": ["แตะ 🔒 ทางซ้ายของแถบที่อยู่ → อนุญาตไมโครโฟน", "ลองอีกครั้ง", "ส่งแล้ว กำลังปิด…", "คัดลอก", "คัดลอกแล้ว วางในช่อง Chatbot", "แตะ 🎤 แล้วพูด", "ส่ง"], "vi": ["Chạm 🔒 bên trái thanh địa chỉ → cho phép micrô", "Thử lại", "Đã gửi. Đang đóng…", "Sao chép", "Đã sao chép. Dán vào ô Chatbot", "Chạm 🎤 rồi nói", "Gửi"], "id": ["Ketuk 🔒 di kiri bilah alamat → izinkan mikrofon", "Coba lagi", "Terkirim. Menutup…", "Salin", "Tersalin. Tempel di kotak Chatbot", "Ketuk 🎤 lalu bicara", "Kirim"], "ms": ["Ketik 🔒 di kiri bar alamat → benarkan mikrofon", "Cuba lagi", "Dihantar. Menutup…", "Salin", "Disalin. Tampal dalam kotak Chatbot", "Ketik 🎤 dan bercakap", "Hantar"], "fil": ["Pindutin ang 🔒 sa kaliwa ng address bar → payagan ang mikropono", "Subukan ulit", "Naipadala. Isinasara…", "Kopyahin", "Nakopya na. I-paste sa kahon ng Chatbot", "Pindutin ang 🎤 at magsalita", "Ipadala"], "kk": ["Мекенжай жолының сол жағындағы 🔒 → микрофонға рұқсат беріңіз", "Қайталау", "Жіберілді. Жабылуда…", "Көшіру", "Көшірілді. Chatbot жолына қойыңыз", "🎤 басып, сөйлеңіз", "Жіберу"], "mn": ["Хаягийн мөрийн зүүн талын 🔒 → микрофоныг зөвшөөрөх", "Дахин", "Илгээлээ. Хаагдаж байна…", "Хуулах", "Хууллаа. Chatbot хэсэгт буулгана уу", "🎤 дараад ярина уу", "Илгээх"], "uz": ["Manzil satri chapidagi 🔒 → mikrofonga ruxsat bering", "Qayta urinish", "Yuborildi. Yopilmoqda…", "Nusxa olish", "Nusxa olindi. Chatbot maydoniga qo‘ying", "🎤 ni bosing va gapiring", "Yuborish"]};
   var W = window, D = document, nz = function (s) { return s == null ? '' : String(s); };
   var q = {}; nz(location.search).replace(/^\?/, '').split('&').forEach(function (p) { if (!p) return; var i = p.indexOf('='); try { q[decodeURIComponent(i < 0 ? p : p.slice(0, i))] = decodeURIComponent(i < 0 ? '' : p.slice(i + 1).replace(/\+/g, ' ')); } catch (e) {} });
-  var lg = nz(q.lang || (navigator.language || 'en')).toLowerCase();
-  lg = /^zh[-_](cn|hans|sg)/.test(lg) ? 'zh-cn' : (lg === 'zh-tw' || lg === 'zh-hk' || lg === 'zh-hant') ? 'zh' : lg;
-  if (!M[lg] || !X[lg]) lg = (M[lg.slice(0, 2)] && X[lg.slice(0, 2)]) ? lg.slice(0, 2) : (lg.slice(0, 2) === 'zh' ? 'zh' : 'en');
+  var lg = nz(q.lang || (navigator.language || 'en')).toLowerCase().replace('_', '-');
+  lg = /^zh-(cn|hans|sg)/.test(lg) ? 'zh-cn' : /^zh/.test(lg) ? 'zh' : /^(tl|fil)/.test(lg) ? 'fil' : lg;
+  if (!M[lg] || !X[lg]) lg = (M[lg.slice(0, 2)] && X[lg.slice(0, 2)]) ? lg.slice(0, 2) : 'en';
   var m = M[lg], x = X[lg];
   var n = nz(q.n).replace(/[^\w-]/g, '').slice(0, 40);
   D.documentElement.lang = lg; if (lg === 'ar') D.documentElement.dir = 'rtl';
-  D.title = '🎤 ' + m[0];
-  var $h = D.getElementById('h'), $b = D.getElementById('b'), $s = D.getElementById('s'), $t = D.getElementById('t'), $a = D.getElementById('a');
-  $h.textContent = m[0]; $b.setAttribute('aria-label', m[0]);
-  function say(s, c) { $s.textContent = s; $s.className = c || ''; }
+  D.title = m[0];
+  var $b = D.getElementById('b'), $s = D.getElementById('s'), $t = D.getElementById('t'), $a = D.getElementById('a');
+  $b.setAttribute('aria-label', m[0]);
+  var IC = {
+    '\uD83C\uDFA4': '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/>',
+    '\uD83D\uDD12': '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
+  };
+  function say(s, c) {
+    $s.textContent = ''; $s.className = c || '';
+    nz(s).split(/(\uD83C\uDFA4|\uD83D\uDD12)/).forEach(function (part) {
+      if (!part) return;
+      if (IC[part]) { var sv = D.createElementNS('http://www.w3.org/2000/svg', 'svg'); sv.setAttribute('viewBox', '0 0 24 24'); sv.setAttribute('fill', 'none'); sv.setAttribute('stroke', 'currentColor'); sv.setAttribute('stroke-width', '1.8'); sv.setAttribute('stroke-linecap', 'round'); sv.setAttribute('stroke-linejoin', 'round'); sv.setAttribute('class', 'i'); sv.setAttribute('aria-hidden', 'true'); sv.innerHTML = IC[part]; $s.appendChild(sv); }
+      else $s.appendChild(D.createTextNode(part.replace(/\s{2,}/g, ' ')));
+    });
+  }
   function btns(list) { $a.textContent = ''; list.forEach(function (o) { var e = D.createElement('button'); e.type = 'button'; e.textContent = o[0]; if (o[2]) e.className = 'p'; e.addEventListener('click', o[1]); $a.appendChild(e); }); }
+  function show(f, it) { $t.textContent = ''; if (f) $t.appendChild(D.createTextNode(f)); if (it) { var sp = D.createElement('span'); sp.className = 'it'; sp.textContent = (f ? ' ' : '') + it; $t.appendChild(sp); } }
   var op = null; try { op = W.opener && !W.opener.closed ? W.opener : null; } catch (e) { op = null; }
-  function post(o) { if (!op) return false; try { o.n = n; op.postMessage(o, '*'); return true; } catch (e) { return false; } }
-  function recLang() {   // askbot micLang4 와 같은 규칙: 기본 코드 + 같은 언어면 기기 지역 코드
+  function post(o) { if (!op) return false; try { if (op.closed) return false; } catch (e) {} try { o.n = n; op.postMessage(o, '*'); return true; } catch (e) { return false; } }
+  function recLang() {
     var d = L[lg] || 'en-US', b = d.split('-')[0].toLowerCase();
-    try { var nl = (navigator.languages || [navigator.language]).filter(Boolean); for (var i = 0; i < nl.length; i++) { var s = String(nl[i]); if (s.toLowerCase().split('-')[0] === b && /-/.test(s)) { if (lg === 'zh' && !/TW|HK|Hant/i.test(s)) continue; if (lg === 'zh-cn' && !/CN|SG|Hans/i.test(s)) continue; return s; } } } catch (e) {}
+    try { var nl = (navigator.languages || [navigator.language]).filter(Boolean); for (var i = 0; i < nl.length; i++) { var s = String(nl[i]).replace('_', '-'); if (s.toLowerCase().split('-')[0] === b && /^[a-z]{2,3}-[A-Za-z]{2}$/i.test(s)) { if (lg === 'zh' && !/TW|HK/i.test(s)) continue; if (lg === 'zh-cn' && !/CN|SG/i.test(s)) continue; return s; } } } catch (e) {}
     return d;
   }
   var SR = W.SpeechRecognition || W.webkitSpeechRecognition;
-  if (!SR) {   // 음성 인식 없는 브라우저 → 연 창에 알려 키보드 받아쓰기 안내로
+  if (!SR) {
     if (post({ gsMic: '', err: 'nosr' })) { say(m[4], 'bad'); setTimeout(function () { W.close(); }, 1200); }
     else say(m[4], 'bad');
     $b.disabled = true; return;
   }
-  var rec = null, on = false, fin = '', err = '', byUser = false;
-  function done(s) {
-    $t.textContent = s;
-    if (post({ gsMic: s })) { say(x[2], 'ok'); btns([]); setTimeout(function () { W.close(); }, 600); return; }
-    say('', ''); btns([[x[3], function () { copy(s); }, 1], [x[1], function () { start(true); }]]);   // 연결 없음 = 복사 예비
+  var SIL = 1200, MAXW = 9000;
+  var rec = null, on = false, err = '', byUser = false, segs = [], live = '', tSil = 0, tMax = 0, cur = null;
+  function clr() { clearTimeout(tSil); clearTimeout(tMax); }
+  function stop() { clr(); try { rec && rec.stop(); } catch (e) {} }
+  function joinSeg(list) {
+    var o = '';
+    list.forEach(function (s) { s = nz(s).replace(/\s+/g, ' ').trim(); if (!s) return; var a = o.replace(/\s+/g, '').toLowerCase(), b = s.replace(/\s+/g, '').toLowerCase(); if (a && b.indexOf(a) === 0) o = s; else if (a && a.slice(-b.length) === b) return; else o = o ? o + ' ' + s : s; });
+    return o;
+  }
+  function cands() {
+    var out = [], seen = {};
+    for (var k = 0; k < 5; k++) {
+      var s = joinSeg(segs.map(function (g) { return (g[k] || g[0] || { t: '' }).t; }));
+      var key = s.replace(/\s+/g, '').toLowerCase();
+      if (s && !seen[key]) { seen[key] = 1; out.push(s); }
+    }
+    return out;
+  }
+  function ready() {
+    var c = cands(), s = c[0] || live;
+    if (!s) return false;
+    if (!c.length) c = [s];
+    cur = c; show(s, ''); say('', ''); send();
+    return true;
+  }
+  function send() {
+    var c = cur || [], s = c[0] || nz($t.textContent).trim(); if (!s) return;
+    if (post({ gsMic: s, alts: c.slice(0, 5), lang: lg })) { say(x[2], 'ok'); btns([]); setTimeout(function () { W.close(); }, 600); return; }
+    op = null; btns([[x[3], function () { copy(s); }, 1], [x[1], function () { start(true); }]]);
   }
   function copy(s) {
     var ok = function () { say(x[4], 'ok'); };
@@ -106,22 +152,29 @@ h1{margin:0;font-size:18px;font-weight:700;color:#334155}
     function old() { var ta = D.createElement('textarea'); ta.value = s; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; D.body.appendChild(ta); ta.select(); try { D.execCommand('copy'); ok(); } catch (e) {} ta.remove(); }
   }
   function start(user) {
-    if (on) return; byUser = !!user; fin = ''; err = ''; $t.textContent = ''; btns([]);
+    if (on) return; byUser = !!user; err = ''; segs = []; live = ''; cur = null; show('', ''); btns([]);
     try { rec = new SR(); } catch (e) { say(m[4], 'bad'); return; }
-    rec.lang = recLang(); rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
-    rec.onstart = function () { on = true; $b.className = 'on'; say(m[1]); };
+    rec.lang = recLang(); rec.interimResults = true; rec.continuous = true; rec.maxAlternatives = 5;
+    rec.onstart = function () { on = true; $b.className = 'on'; say(m[1]); clr(); tMax = setTimeout(stop, MAXW); };
     rec.onresult = function (ev) {
-      var f = '', it = '';
-      for (var i = 0; i < ev.results.length; i++) { var r = ev.results[i]; if (r.isFinal) f += r[0].transcript; else it += r[0].transcript; }
-      fin = f.trim(); $t.textContent = (f + it).trim();
+      var f = [], it = '';
+      for (var i = 0; i < ev.results.length; i++) {
+        var r = ev.results[i];
+        if (r.isFinal) { var g = []; for (var k = 0; k < Math.min(5, r.length); k++) if (r[k] && nz(r[k].transcript).trim()) g.push({ t: r[k].transcript, c: +r[k].confidence || 0 }); if (g.length) f.push(g); }
+        else it += (r[0] && r[0].transcript) || '';
+      }
+      segs = f; var fs = joinSeg(f.map(function (g) { return g[0].t; })); live = (fs + ' ' + it).trim();
+      show(fs, it.trim());
+      clr(); tSil = setTimeout(stop, SIL); tMax = setTimeout(stop, MAXW);
     };
     rec.onerror = function (ev) { err = nz(ev && ev.error); };
     rec.onend = function () {
-      on = false; $b.className = '';
-      var s = fin || nz($t.textContent).trim();
-      if (s && err !== 'not-allowed' && err !== 'service-not-allowed') { done(s); return; }
-      if (err === 'not-allowed' || err === 'service-not-allowed') {
-        if (!byUser) { say(x[5]); return; }   // 처음 자동 시작이 막힘(사파리 등 누름 필요) → '🎤 누르고 말하기'
+      on = false; $b.className = ''; clr();
+      var blocked = err === 'not-allowed' || err === 'service-not-allowed';
+      if (!blocked && ready()) return;
+      show('', '');
+      if (blocked) {
+        if (!byUser) { say(x[5]); return; }
         say(x[0], 'bad'); btns([[x[1], function () { start(true); }, 1]]); return;
       }
       if (err === 'language-not-supported') { say(m[4], 'bad'); return; }
@@ -129,8 +182,8 @@ h1{margin:0;font-size:18px;font-weight:700;color:#334155}
     };
     try { rec.start(); } catch (e) { on = false; say(x[5]); }
   }
-  $b.addEventListener('click', function () { if (on) { try { rec.stop(); } catch (e) {} return; } start(true); });
-  W.GSVoicePage = { lang: lg, n: n, start: start, done: done, hasOpener: function () { return !!op; } };
+  $b.addEventListener('click', function () { if (on) { stop(); return; } start(true); });
+  W.GSVoicePage = { lang: lg, n: n, start: start, send: send, cands: function () { return cur; }, done: function (s, alts) { segs = [[{ t: s }]].concat([]); cur = [s].concat(alts || []); show(s, ''); send(); }, hasOpener: function () { return !!op; } };
   start(false);
 })();
 </script>
