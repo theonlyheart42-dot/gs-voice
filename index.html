@@ -22,6 +22,10 @@ main{min-height:100%;display:flex;flex-direction:column;align-items:center;justi
 #b.on{animation:br 1.8s ease-in-out infinite}
 @keyframes br{0%,100%{box-shadow:0 0 0 2px var(--ring),0 4px 14px rgba(17,24,39,.12)}50%{box-shadow:0 0 0 9px var(--ring),0 4px 14px rgba(17,24,39,.12)}}
 @media (prefers-reduced-motion:reduce){#b.on{animation:none;box-shadow:0 0 0 6px var(--ring)}}
+#v{display:flex;align-items:center;justify-content:center;gap:6px;height:48px;margin:-4px 0;visibility:hidden}
+#v.on{visibility:visible}
+#v i{display:block;width:8px;height:14px;border-radius:2px;background:var(--line);transition:height .09s linear,background-color .12s linear}
+#v i.l{background:var(--ok)}
 #s{margin:0;font-size:14px;color:var(--sub);min-height:1.5em;max-width:440px;word-break:keep-all;overflow-wrap:anywhere}
 #s.bad{color:var(--bad)}
 #s.ok{color:var(--ok)}
@@ -39,6 +43,7 @@ main{min-height:100%;display:flex;flex-direction:column;align-items:center;justi
 <body>
 <main>
 <button id="b" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg></button>
+<div id="v" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <p id="s" role="status" aria-live="polite"></p>
 <p id="t"></p>
 <div id="a"></div>
@@ -77,12 +82,13 @@ main{min-height:100%;display:flex;flex-direction:column;align-items:center;justi
   uz: ['Ovoz bilan soʻrash', 'Tinglayapman… gapiring', 'Mikrofon bloklangan. Brauzer sozlamalarida ruxsat bering yoki savolni yozing', 'Hech narsa eshitilmadi. Yana bosing', 'Bu brauzer bu tilda ovozli kiritishni qoʻllamaydi. Kompyuter yoki Android’dagi Chrome’da ishlaydi'] };
   var L = { ko: 'ko-KR', en: 'en-US', zh: 'zh-TW', 'zh-cn': 'zh-CN', ja: 'ja-JP', es: 'es-MX', pt: 'pt-BR', fr: 'fr-FR', de: 'de-DE', it: 'it-IT', ru: 'ru-RU', uk: 'uk-UA', cs: 'cs-CZ', tr: 'tr-TR', ar: 'ar-AE', hi: 'hi-IN', bn: 'bn-BD', th: 'th-TH', vi: 'vi-VN', id: 'id-ID', ms: 'ms-MY', fil: 'fil-PH', kk: 'kk-KZ', mn: 'mn-MN', uz: 'uz-UZ' };
   var X = {"ko": ["주소창 왼쪽 🔒 → 마이크 허용", "다시", "보냈어요. 창이 닫혀요", "복사", "복사했어요. Chatbot 입력칸에 붙여 넣어 주세요", "🎤 를 누르고 말해 주세요", "보내기"], "en": ["Tap 🔒 at the left of the address bar → allow Microphone", "Try again", "Sent. Closing…", "Copy", "Copied. Paste it into the Chatbot box", "Tap 🎤 and speak", "Send"], "ja": ["アドレスバー左の 🔒 → マイクを許可", "もう一度", "送りました。閉じます…", "コピー", "コピーしました。Chatbot の入力欄に貼り付けてください", "🎤 を押して話してください", "送信"], "zh": ["點網址列左邊的 🔒 → 允許麥克風", "再試一次", "已送出，視窗即將關閉…", "複製", "已複製，請貼到 Chatbot 輸入框", "請按 🎤 說話", "送出"], "zh-cn": ["点地址栏左边的 🔒 → 允许麦克风", "再试一次", "已发送，窗口即将关闭…", "复制", "已复制，请粘贴到 Chatbot 输入框", "请按 🎤 说话", "发送"], "es": ["Toque 🔒 a la izquierda de la barra de direcciones → permita el micrófono", "Intentar de nuevo", "Enviado. Cerrando…", "Copiar", "Copiado. Péguelo en el cuadro del Chatbot", "Toque 🎤 y hable", "Enviar"], "pt": ["Toque em 🔒 à esquerda da barra de endereço → permita o microfone", "Tentar de novo", "Enviado. Fechando…", "Copiar", "Copiado. Cole na caixa do Chatbot", "Toque em 🎤 e fale", "Enviar"], "fr": ["Touchez 🔒 à gauche de la barre d’adresse → autorisez le micro", "Réessayer", "Envoyé. Fermeture…", "Copier", "Copié. Collez-le dans la zone du Chatbot", "Touchez 🎤 et parlez", "Envoyer"], "de": ["Links in der Adressleiste auf 🔒 tippen → Mikrofon erlauben", "Noch einmal", "Gesendet. Wird geschlossen…", "Kopieren", "Kopiert. Bitte in das Chatbot-Feld einfügen", "Auf 🎤 tippen und sprechen", "Senden"], "it": ["Tocca 🔒 a sinistra della barra degli indirizzi → consenti il microfono", "Riprova", "Inviato. Chiusura…", "Copia", "Copiato. Incollalo nella casella del Chatbot", "Tocca 🎤 e parla", "Invia"], "ru": ["Нажмите 🔒 слева от адресной строки → разрешите микрофон", "Ещё раз", "Отправлено. Окно закрывается…", "Копировать", "Скопировано. Вставьте в поле Chatbot", "Нажмите 🎤 и говорите", "Отправить"], "uk": ["Натисніть 🔒 ліворуч від адресного рядка → дозвольте мікрофон", "Ще раз", "Надіслано. Вікно закривається…", "Копіювати", "Скопійовано. Вставте в поле Chatbot", "Натисніть 🎤 і говоріть", "Надіслати"], "cs": ["Klepněte na 🔒 vlevo od adresního řádku → povolte mikrofon", "Znovu", "Odesláno. Zavírám…", "Kopírovat", "Zkopírováno. Vložte to do pole Chatbotu", "Klepněte na 🎤 a mluvte", "Odeslat"], "tr": ["Adres çubuğunun solundaki 🔒 → Mikrofona izin ver", "Tekrar dene", "Gönderildi. Kapanıyor…", "Kopyala", "Kopyalandı. Chatbot kutusuna yapıştırın", "🎤 simgesine dokunun ve konuşun", "Gönder"], "ar": ["اضغط 🔒 بجانب شريط العنوان ← اسمح بالميكروفون", "حاول مرة أخرى", "تم الإرسال. جارٍ الإغلاق…", "نسخ", "تم النسخ. الصقه في خانة Chatbot", "اضغط 🎤 وتحدّث", "إرسال"], "hi": ["पता बार के बाईं ओर 🔒 दबाएँ → माइक्रोफ़ोन की अनुमति दें", "फिर से", "भेज दिया। बंद हो रहा है…", "कॉपी करें", "कॉपी हो गया। Chatbot बॉक्स में पेस्ट करें", "🎤 दबाएँ और बोलें", "भेजें"], "bn": ["ঠিকানা বারের বাঁ দিকে 🔒 চাপুন → মাইক্রোফোনের অনুমতি দিন", "আবার চেষ্টা করুন", "পাঠানো হয়েছে। বন্ধ হচ্ছে…", "কপি", "কপি হয়েছে। Chatbot বাক্সে পেস্ট করুন", "🎤 চাপুন এবং বলুন", "পাঠান"], "th": ["แตะ 🔒 ทางซ้ายของแถบที่อยู่ → อนุญาตไมโครโฟน", "ลองอีกครั้ง", "ส่งแล้ว กำลังปิด…", "คัดลอก", "คัดลอกแล้ว วางในช่อง Chatbot", "แตะ 🎤 แล้วพูด", "ส่ง"], "vi": ["Chạm 🔒 bên trái thanh địa chỉ → cho phép micrô", "Thử lại", "Đã gửi. Đang đóng…", "Sao chép", "Đã sao chép. Dán vào ô Chatbot", "Chạm 🎤 rồi nói", "Gửi"], "id": ["Ketuk 🔒 di kiri bilah alamat → izinkan mikrofon", "Coba lagi", "Terkirim. Menutup…", "Salin", "Tersalin. Tempel di kotak Chatbot", "Ketuk 🎤 lalu bicara", "Kirim"], "ms": ["Ketik 🔒 di kiri bar alamat → benarkan mikrofon", "Cuba lagi", "Dihantar. Menutup…", "Salin", "Disalin. Tampal dalam kotak Chatbot", "Ketik 🎤 dan bercakap", "Hantar"], "fil": ["Pindutin ang 🔒 sa kaliwa ng address bar → payagan ang mikropono", "Subukan ulit", "Naipadala. Isinasara…", "Kopyahin", "Nakopya na. I-paste sa kahon ng Chatbot", "Pindutin ang 🎤 at magsalita", "Ipadala"], "kk": ["Мекенжай жолының сол жағындағы 🔒 → микрофонға рұқсат беріңіз", "Қайталау", "Жіберілді. Жабылуда…", "Көшіру", "Көшірілді. Chatbot жолына қойыңыз", "🎤 басып, сөйлеңіз", "Жіберу"], "mn": ["Хаягийн мөрийн зүүн талын 🔒 → микрофоныг зөвшөөрөх", "Дахин", "Илгээлээ. Хаагдаж байна…", "Хуулах", "Хууллаа. Chatbot хэсэгт буулгана уу", "🎤 дараад ярина уу", "Илгээх"], "uz": ["Manzil satri chapidagi 🔒 → mikrofonga ruxsat bering", "Qayta urinish", "Yuborildi. Yopilmoqda…", "Nusxa olish", "Nusxa olindi. Chatbot maydoniga qo‘ying", "🎤 ni bosing va gapiring", "Yuborish"]};
+  var Y = {"ko": ["말소리가 들려요", "알아듣는 중…"], "en": ["I can hear you", "Recognizing…"], "ja": ["声が聞こえています", "認識中…"], "zh": ["聽到聲音了", "辨識中…"], "zh-cn": ["听到声音了", "识别中…"], "es": ["Le escucho", "Reconociendo…"], "pt": ["Estou ouvindo você", "Reconhecendo…"], "fr": ["Je vous entends", "Reconnaissance…"], "de": ["Ich höre Sie", "Wird erkannt…"], "it": ["La sento", "Riconoscimento…"], "ru": ["Я вас слышу", "Распознаю…"], "uk": ["Я вас чую", "Розпізнаю…"], "cs": ["Slyším vás", "Rozpoznávám…"], "tr": ["Sizi duyuyorum", "Tanınıyor…"], "ar": ["أسمعك", "جارٍ التعرّف…"], "hi": ["आपकी आवाज़ सुनाई दे रही है", "पहचान रहे हैं…"], "bn": ["আপনার কথা শোনা যাচ্ছে", "চেনা হচ্ছে…"], "th": ["ได้ยินเสียงแล้ว", "กำลังแปลงเสียง…"], "vi": ["Tôi đang nghe thấy bạn", "Đang nhận dạng…"], "id": ["Suara Anda terdengar", "Sedang mengenali…"], "ms": ["Suara anda didengar", "Sedang mengecam…"], "fil": ["Naririnig kita", "Kinikilala…"], "kk": ["Дауысыңыз естіліп тұр", "Танып жатырмын…"], "mn": ["Таны дуу сонсогдож байна", "Таньж байна…"], "uz": ["Ovozingiz eshitilyapti", "Aniqlanmoqda…"]};
   var W = window, D = document, nz = function (s) { return s == null ? '' : String(s); };
   var q = {}; nz(location.search).replace(/^\?/, '').split('&').forEach(function (p) { if (!p) return; var i = p.indexOf('='); try { q[decodeURIComponent(i < 0 ? p : p.slice(0, i))] = decodeURIComponent(i < 0 ? '' : p.slice(i + 1).replace(/\+/g, ' ')); } catch (e) {} });
   var lg = nz(q.lang || (navigator.language || 'en')).toLowerCase().replace('_', '-');
   lg = /^zh-(cn|hans|sg)/.test(lg) ? 'zh-cn' : /^zh/.test(lg) ? 'zh' : /^(tl|fil)/.test(lg) ? 'fil' : lg;
   if (!M[lg] || !X[lg]) lg = (M[lg.slice(0, 2)] && X[lg.slice(0, 2)]) ? lg.slice(0, 2) : 'en';
-  var m = M[lg], x = X[lg];
+  var m = M[lg], x = X[lg], y = Y[lg] || Y.en;
   var n = nz(q.n).replace(/[^\w-]/g, '').slice(0, 40);
   D.documentElement.lang = lg; if (lg === 'ar') D.documentElement.dir = 'rtl';
   D.title = m[0];
@@ -104,6 +110,8 @@ main{min-height:100%;display:flex;flex-direction:column;align-items:center;justi
   function show(f, it) { $t.textContent = ''; if (f) $t.appendChild(D.createTextNode(f)); if (it) { var sp = D.createElement('span'); sp.className = 'it'; sp.textContent = (f ? ' ' : '') + it; $t.appendChild(sp); } }
   var op = null; try { op = W.opener && !W.opener.closed ? W.opener : null; } catch (e) { op = null; }
   function post(o) { if (!op) return false; try { if (op.closed) return false; } catch (e) {} try { o.n = n; op.postMessage(o, '*'); return true; } catch (e) { return false; } }
+  function pst(k) { if (!op) return; try { if (op.closed) return; op.postMessage({ gsMicSt: k, sn: n }, '*'); } catch (e) {} }   /* 12/24 상태 알림(켜는 중 · 켜짐 · 거절 …) */
+  function pstBlk() { var d = function () { pst(byUser ? 'denied' : 'idle'); }; try { navigator.permissions.query({ name: 'microphone' }).then(function (p) { if (p && p.state === 'denied') pst('denied'); else d(); }, d); } catch (e) { d(); } }   /* 막힘이 확실할 때(권한 = 거절 · 직접 눌렀는데 거절)만 '거절' · 자동 시작이 안 된 것뿐이면 '안 듣는 중' */
   function recLang() {
     var d = L[lg] || 'en-US', b = d.split('-')[0].toLowerCase();
     try { var nl = (navigator.languages || [navigator.language]).filter(Boolean); for (var i = 0; i < nl.length; i++) { var s = String(nl[i]).replace('_', '-'); if (s.toLowerCase().split('-')[0] === b && /^[a-z]{2,3}-[A-Za-z]{2}$/i.test(s)) { if (lg === 'zh' && !/TW|HK/i.test(s)) continue; if (lg === 'zh-cn' && !/CN|SG/i.test(s)) continue; return s; } } } catch (e) {}
@@ -115,6 +123,42 @@ main{min-height:100%;display:flex;flex-direction:column;align-items:center;justi
     else say(m[4], 'bad');
     $b.disabled = true; return;
   }
+
+  /* 12/23 micmeter: 듣는 동안 실시간 표시 — 막대 5칸 + 상태 글(듣는 중 → 말소리가 들려요 → 알아듣는 중)
+     · PC: 마이크가 이미 허용된 때만 소리 크기를 직접 잼(허용 창을 한 번 더 띄우지 않음 · 소리는 이 창 안에서만 쓰고 어디에도 보내지 않음)
+     · 휴대폰: 음성 인식과 마이크를 같이 쓰면 인식이 끊길 수 있어 재지 않고, 인식기가 알려 주는 '소리 잡힘 · 글자 나옴' 신호로 움직임
+     · 멈추면 바로 사라짐 */
+  var $v = D.getElementById('v'), bars = $v.children, WT = [0.5, 0.78, 1, 0.78, 0.5];
+  var MOB = /Android|iPhone|iPad|iPod|Mobile/i.test(nz(navigator.userAgent));
+  var lv = 0, raf = 0, ac = null, an = null, strm = null, buf = null, st = 0, sig = false, tQ = 0, mOn = false;
+  var RAF = W.requestAnimationFrame || function (f) { return setTimeout(f, 50); }, CAF = W.cancelAnimationFrame || clearTimeout;
+  function noLvl() { try { return W.localStorage.getItem('gsvNoLvl') === '1'; } catch (e) { return false; } }
+  function setSt(k) { if (!mOn || k === st) return; st = k; say(k === 1 ? m[1] : y[k - 2]); }
+  function drawV() { var t = Date.now(); for (var i = 0; i < bars.length; i++) { var a = Math.min(1, lv * WT[i] * (0.82 + 0.18 * Math.sin(t / 70 + i * 1.7))); bars[i].style.height = (14 + Math.round(32 * a)) + 'px'; bars[i].className = a > 0.1 ? 'l' : ''; } }
+  function tickV() {
+    if (!mOn) return; raf = RAF(tickV);
+    var x = 0;
+    if (an) { an.getByteTimeDomainData(buf); var q2 = 0; for (var i = 0; i < buf.length; i++) { var d = (buf[i] - 128) / 128; q2 += d * d; } x = Math.min(1, Math.sqrt(q2 / buf.length) * 7); if (x > 0.14) { tQ = Date.now(); if (st < 2) setSt(2); } }
+    else if (sig) x = 0.58 + 0.22 * Math.sin(Date.now() / 160);
+    lv = x > lv ? lv + (x - lv) * 0.6 : lv * 0.86 + x * 0.14;
+    if (st > 1 && tQ && Date.now() - tQ > 1600 && !sig) setSt(1);
+    drawV();
+  }
+  function stopS(z) { try { z.getTracks().forEach(function (k) { k.stop(); }); } catch (e) {} }
+  function tryLevel() {
+    if (MOB || noLvl() || strm) return;
+    var md = navigator.mediaDevices, AC = W.AudioContext || W.webkitAudioContext; if (!md || !md.getUserMedia || !AC || !navigator.permissions || !navigator.permissions.query) return;
+    try { navigator.permissions.query({ name: 'microphone' }).then(function (p) {
+      if (!p || p.state !== 'granted' || !mOn) return;
+      md.getUserMedia({ audio: true }).then(function (z) {
+        if (!mOn) { stopS(z); return; }
+        try { strm = z; ac = new AC(); an = ac.createAnalyser(); an.fftSize = 512; buf = new Uint8Array(an.fftSize); ac.createMediaStreamSource(z).connect(an); } catch (e) { an = null; }
+      }, function () {});
+    }, function () {}); } catch (e) {}
+  }
+  function meterOn() { if (mOn) return; mOn = true; st = 1; lv = 0; sig = false; tQ = 0; $v.className = 'on'; raf = RAF(tickV); }
+  function meterOff() { mOn = false; st = 0; sig = false; lv = 0; try { CAF(raf); } catch (e) {} $v.className = ''; for (var i = 0; i < bars.length; i++) { bars[i].style.height = ''; bars[i].className = ''; }
+    if (strm) stopS(strm); strm = null; an = null; buf = null; try { ac && ac.close && ac.close(); } catch (e) {} ac = null; }
   var SIL = 1200, MAXW = 9000;
   var rec = null, on = false, err = '', byUser = false, segs = [], live = '', tSil = 0, tMax = 0, cur = null;
   function clr() { clearTimeout(tSil); clearTimeout(tMax); }
@@ -155,7 +199,10 @@ main{min-height:100%;display:flex;flex-direction:column;align-items:center;justi
     if (on) return; byUser = !!user; err = ''; segs = []; live = ''; cur = null; show('', ''); btns([]);
     try { rec = new SR(); } catch (e) { say(m[4], 'bad'); return; }
     rec.lang = recLang(); rec.interimResults = true; rec.continuous = true; rec.maxAlternatives = 5;
-    rec.onstart = function () { on = true; $b.className = 'on'; say(m[1]); clr(); tMax = setTimeout(stop, MAXW); };
+    rec.onstart = function () { on = true; $b.className = 'on'; say(m[1]); meterOn(); pst('on'); clr(); tMax = setTimeout(stop, MAXW); };
+    rec.onaudiostart = function () { tryLevel(); };
+    rec.onsoundstart = rec.onspeechstart = function () { sig = true; tQ = Date.now(); if (st < 2) setSt(2); pst('sound'); };
+    rec.onspeechend = rec.onsoundend = function () { sig = false; pst('quiet'); };
     rec.onresult = function (ev) {
       var f = [], it = '';
       for (var i = 0; i < ev.results.length; i++) {
@@ -165,14 +212,15 @@ main{min-height:100%;display:flex;flex-direction:column;align-items:center;justi
       }
       segs = f; var fs = joinSeg(f.map(function (g) { return g[0].t; })); live = (fs + ' ' + it).trim();
       show(fs, it.trim());
+      if (live) { tQ = Date.now(); setSt(3); if (!an) lv = Math.max(lv, 0.95); }
       clr(); tSil = setTimeout(stop, SIL); tMax = setTimeout(stop, MAXW);
     };
-    rec.onerror = function (ev) { err = nz(ev && ev.error); };
+    rec.onerror = function (ev) { err = nz(ev && ev.error); if (err === 'audio-capture' && strm) { try { W.localStorage.setItem('gsvNoLvl', '1'); } catch (e) {} } };   /* 크기 재기가 인식을 막은 것 같으면 다음부터 재지 않음 */
     rec.onend = function () {
-      on = false; $b.className = ''; clr();
+      on = false; $b.className = ''; clr(); meterOff();
       var blocked = err === 'not-allowed' || err === 'service-not-allowed';
       if (!blocked && ready()) return;
-      show('', '');
+      show('', ''); if (blocked) pstBlk(); else pst('idle');
       if (blocked) {
         if (!byUser) { say(x[5]); return; }
         say(x[0], 'bad'); btns([[x[1], function () { start(true); }, 1]]); return;
@@ -180,10 +228,10 @@ main{min-height:100%;display:flex;flex-direction:column;align-items:center;justi
       if (err === 'language-not-supported') { say(m[4], 'bad'); return; }
       say(m[3], 'bad'); btns([[x[1], function () { start(true); }, 1]]);
     };
-    try { rec.start(); } catch (e) { on = false; say(x[5]); }
+    try { rec.start(); pst('wait'); } catch (e) { on = false; say(x[5]); pst('idle'); }
   }
   $b.addEventListener('click', function () { if (on) { stop(); return; } start(true); });
-  W.GSVoicePage = { lang: lg, n: n, start: start, send: send, cands: function () { return cur; }, done: function (s, alts) { segs = [[{ t: s }]].concat([]); cur = [s].concat(alts || []); show(s, ''); send(); }, hasOpener: function () { return !!op; } };
+  W.GSVoicePage = { meter: function () { return { on: mOn, st: st, lv: lv, real: !!an }; }, lang: lg, n: n, start: start, send: send, cands: function () { return cur; }, done: function (s, alts) { segs = [[{ t: s }]].concat([]); cur = [s].concat(alts || []); show(s, ''); send(); }, hasOpener: function () { return !!op; } };
   start(false);
 })();
 </script>
